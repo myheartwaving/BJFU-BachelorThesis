@@ -13,9 +13,6 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 
-% 封面添加
-\usepackage{pdfpages}
-
 % 可以使用 nomencl 生成符号和缩略语说明
 % \usepackage{nomencl}
 % \makenomenclature
@@ -35,11 +32,23 @@
 \usepackage{tabu}
 
 % 算法
-\usepackage{algorithm}
-\usepackage{algorithmic}
+\newif\ifbjfuhasalgorithm
+\IfFileExists{algorithm.sty}{%
+  \IfFileExists{algorithmic.sty}{%
+    \bjfuhasalgorithmtrue
+    \usepackage{algorithm}
+    \usepackage{algorithmic}
+  }{%
+    \bjfuhasalgorithmfalse
+  }%
+}{%
+  \bjfuhasalgorithmfalse
+}
 
 % 量和单位
-\usepackage{siunitx}
+\IfFileExists{siunitx.sty}{%
+  \usepackage{siunitx}
+}{}
 
 % 参考文献使用 BibTeX + natbib 宏包
 % 顺序编码制
@@ -97,3 +106,28 @@
 
 % 去除PDF中的链接提示，增加PDF三级目录书签
 \usepackage[hidelinks,bookmarksopen,bookmarksdepth=3]{hyperref}
+
+% 2025 版模板默认信息
+% 如为毕业设计，可改为：\renewcommand{\bjfuheadertext}{北京林业大学本科毕业设计}
+\renewcommand{\bjfuheadertext}{北京林业大学本科毕业论文}
+
+% 封面信息
+\newcommand{\bjfucoverlabel}{本科毕业论文（设计）}
+\newcommand{\bjfuschoolcode}{10022}
+\newcommand{\bjfucntitle}{（中文题名）}
+\newcommand{\bjfuentitle}{(English Title)}
+\newcommand{\bjfuauthor}{（作者姓名）}
+\newcommand{\bjfucollege}{（学院名称）}
+\newcommand{\bjfumajor}{（专业名称）}
+\newcommand{\bjfuadvisor}{教师 1 姓名}
+\newcommand{\bjfucoadvisor}{教师 2 姓名}
+\newcommand{\bjfucoverdate}{2026 年 4 月 20 日}
+
+\newcommand{\bjfuifblankTF}[3]{%
+  \edef\bjfublankvalue{\detokenize{#1}}%
+  \ifx\bjfublankvalue\empty
+    #2%
+  \else
+    #3%
+  \fi
+}

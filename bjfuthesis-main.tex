@@ -16,16 +16,11 @@
 \setlength{\textfloatsep}{5pt}
 \setlength\LTpre{0em} \setlength\LTpost{0em}
 
-% 导入封面
-% 请填写docs下的封面word模板之后转换为pdf放置到static目录下，命名为coverpage.pdf
-\includepdf[pages=1]{static/coverpage.pdf}
-
-% 导入独创性声明
-\includepdf[pages=1]{static/statement.pdf}
-
-% 导入任务书声明
-% 请下载任务书后封面转换为pdf放置到static目录下，命名为task.pdf
-% \includepdf[pages=1]{static/task.pdf}
+% 2025 版规范要求：封面、声明/授权页、AI 工具诚信承诺书置于正文前。
+% 如需直接使用教务处导出的封面 PDF，可改为：
+% \includepdf[pages=1]{static/coverpage.pdf}
+\input{contents/cover}
+\input{contents/declarations}
 
 
 \frontmatter
@@ -40,6 +35,7 @@
 \mainmatter
 \input{contents/chap00}
 \input{contents/chap01}
+\input{contents/conclusion}
 
 % 其他部分
 \backmatter
@@ -60,7 +56,7 @@
 \input{contents/appendix}
 
 
-% 封底（一般会和封面一起打印，所以这里注释掉了）
-% \includepdf[pages=2]{covers/coverpage.pdf}
+% 2025 版规范要求封底单独成页。默认输出占位页，正式提交前请替换为教务处封皮模板。
+\input{contents/backcover}
 
 \end{document}

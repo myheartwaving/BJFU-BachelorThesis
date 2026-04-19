@@ -3,37 +3,31 @@
 % 中英文摘要和关键字
 
 \begin{abstract}
-  论文的摘要是对论文研究内容和成果的高度概括。
-  摘要应对论文所研究的问题及其研究目的进行描述，对研究方法和过程进行简单介绍，对研究成果和所得结论进行概括。
-  摘要应具有独立性和自明性，其内容应包含与论文全文同等量的主要信息。
-  使读者即使不阅读全文，通过摘要就能了解论文的总体内容和主要成果。
+  摘要是对毕业论文研究内容的高度概括，应概括研究目的、基本内容、研究方法、研究结论及研究意义。
+  读者即使不阅读全文，也应能够通过摘要了解论文的总体内容和主要成果。
 
-  论文摘要的书写应力求精确、简明。
-  切忌写成对论文书写内容进行提要的形式，尤其要避免“第 1 章……；第 2 章……；……”这种或类似的陈述方式。
+  摘要正文一般使用“本研究……”“作者……”等写法，避免写成章节提要，尤其不宜使用“第 1 章……；第 2 章……”这类表述。
+  中文摘要中不宜出现公式、图表，不标注引用文献编号，也不对论文内容作展开式评论。
 
-  关键词是为了文献标引工作、用以表示全文主要内容信息的单词或术语。
-  关键词不超过 5 个，每个关键词中间用分号分隔。
+  关键词应选取能够准确反映全文主题内容的词条，一般为 3 至 5 个，按外延由大到小排列。
 
-  % 关键词用“英文逗号”分隔，输出时会自动处理为正确的分隔符
+  % 输入时用英文逗号分隔，模板会自动输出为规范的中文全角逗号
   \bjfusetup{
-    keywords = {关键词 1, 关键词 2, 关键词 3, 关键词 4, 关键词 5},
+    keywords = {关键词 1, 关键词 2, 关键词 3},
   }
 \end{abstract}
 
 \begin{abstract*}
-  An abstract of a dissertation is a summary and extraction of research work and contributions.
-  Included in an abstract should be description of research topic and research objective, brief introduction to methodology and research process, and summary of conclusion and contributions of the research.
-  An abstract should be characterized by independence and clarity and carry identical information with the dissertation.
-  It should be such that the general idea and major contributions of the dissertation are conveyed without reading the dissertation.
+  The abstract should summarize the objective, methods, major findings, and significance of the study.
+  It needs to remain concise, self-contained, and understandable without requiring the reader to consult the full text.
 
-  An abstract should be concise and to the point.
-  It is a misunderstanding to make an abstract an outline of the dissertation and words ``the first chapter'', ``the second chapter'' and the like should be avoided in the abstract.
+  Avoid turning the abstract into a chapter-by-chapter outline.
+  Formulae, figures, tables, and citation numbers are usually omitted from the abstract unless they are strictly necessary.
 
-  Keywords are terms used in a dissertation for indexing, reflecting core information of the dissertation.
-  An abstract may contain a maximum of 5 keywords, with semi-colons used in between to separate one another.
+  Keywords should match the Chinese abstract in meaning and order, and should normally contain three to five terms.
 
-  % Use comma as separator when inputting
+  % Use commas as separators in the source file
   \bjfusetup{
-    keywords* = {keyword 1, keyword 2, keyword 3, keyword 4, keyword 5},
+    keywords* = {keyword 1, keyword 2, keyword 3},
   }
 \end{abstract*}

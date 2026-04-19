@@ -1,6 +1,6 @@
 # BJFUThesis
 
-**注：本版本基于[2021年版格式规范](docs/%EF%BC%882021%E5%B9%B4%E7%89%88%EF%BC%89%E5%8C%97%E4%BA%AC%E6%9E%97%E4%B8%9A%E5%A4%A7%E5%AD%A6%E6%9C%AC%E7%A7%91%E6%AF%95%E4%B8%9A%E8%AE%BA%E6%96%87%EF%BC%88%E8%AE%BE%E8%AE%A1%EF%BC%89%E6%92%B0%E5%86%99%E4%B8%8E%E5%8D%B0%E5%88%B6%E8%A7%84%E8%8C%83.pdf)，欢迎提交Pull Request更新到符合最新格式规范。**
+**注：当前仓库已按[2025 年版格式规范](<2.北京林业大学本科毕业论文（设计）撰写与印制规范（2025版）.pdf>) 调整模板结构与示例工程。2021 版规范仍保留在 `docs/` 中供对照。**
 
 ### Overleaf
 
@@ -10,11 +10,27 @@
 
 ## 欢迎使用BJFU-Thesis论文模板
 
-此仓库旨在提供一个简单易用的北京林业大学学位论文 LaTeX 文档类（非官方）模板，用户可以参考或者直接基于此示例文档撰写报告。
+此仓库旨在提供一个简单易用的北京林业大学本科毕业论文（设计）LaTeX 文档类（非官方）模板，用户可以参考或者直接基于此示例文档撰写报告。
 
 LaTeX Thesis Template for Beijing Forestry University
 
 <img src="./static/example.png" width="60%">
+
+## 原仓库出处与致谢
+
+当前仓库的模板基础来源于原始开源仓库 [DeeDive/BJFUThesis](https://github.com/DeeDive/BJFUThesis)。
+
+本次 2025 版规范适配工作是在原仓库已有模板、示例和维护成果基础上继续调整完成。感谢原仓库作者和历次贡献者为北京林业大学论文模板整理、排版和开源维护所做的工作。
+
+## 2025 版变化
+
+- 模板默认生成封面、独创性声明/使用授权页和 `AI 工具规范使用诚信承诺书`，不再沿用旧版 `task.pdf` 入口。
+- 主文档示例补充了 `结论与展望` 章节，示例摘要和致谢也改为更贴近本科论文的占位内容。
+- 模板默认附带封底占位页；正式提交前，请按学院类别将其替换为教务处导出的正式封皮/封底模板。如需直接插入 PDF，可在 `bjfuthesis-main.tex` 中切换回 `pdfpages` 方式。
+
+详细差异和本次模板改动说明见：
+
+- [2021-2025规范差异与模板调整说明](./docs/2021-2025规范差异与模板调整说明.md)
 
 ## 获取模板
 
@@ -63,9 +79,10 @@ git clone https://github.com/DeeDive/BJFUThesis.git
 
 ## 致谢
 
+* 当前模板调整工作基于原始开源仓库 [DeeDive/BJFUThesis](https://github.com/DeeDive/BJFUThesis) 继续完成，感谢原仓库作者与贡献者的长期维护。
 * BJFUThesis-启蒙 马起园 及 王政 学长早期的[BjfuLatexTemplate](https://github.com/ufo5260987423/BjfuLatexTemplate) 工作， 对于本项目的开发给予了极大的激励。
 * 感谢[@thuthesis](https://github.com/tuna/thuthesis) 以及[@SJTUThesis](https://github.com/sjtug/SJTUThesis) 对于本模版开发的极大启发与帮助。
-* BJFUThesis-v1 [引入2021版本最新格式规范] 窦勇强[@DeeDive](https://github.com/DeeDive/BJFUThesis) 庞博[@Bloomberg2000](https://github.com/Bloomberg2000) 方子东[@quaeast](https://github.com/quaeast/BjfuLatexTemplate) 同学对本模板开发的极大贡献与支持。
+* BJFUThesis-v1 [引入 2021 版格式规范] 窦勇强[@DeeDive](https://github.com/DeeDive/BJFUThesis) 庞博[@Bloomberg2000](https://github.com/Bloomberg2000) 方子东[@quaeast](https://github.com/quaeast/BjfuLatexTemplate) 同学对本模板开发的极大贡献与支持。
 * 感谢所有为模板贡献过代码的[同学们](#)，以及所有在测试和使用模板的你。
 
 ## Future Direction

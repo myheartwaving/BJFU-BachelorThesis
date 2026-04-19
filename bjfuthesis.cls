@@ -1,6 +1,6 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{bjfuthesis}
-[2021/05/09 v1.0.1 Beijing Forestry University Thesis Template]
+[2026/04/20 v1.1.0 Beijing Forestry University Thesis Template]
 
 %\renewcommand{\normalsize}{\fontsize{10pt}{12pt}\selectfont}
 %\setlength{\textwidth}{6.5in}
@@ -10,7 +10,7 @@
 
 \hyphenation{BJFU-Thesis}
 \def\bjfuthesis{BJFUThesis}
-\def\version{1.0.2}
+\def\version{1.1.0}
 
 \newcommand\bjfu@error[1]{%
 	\ClassError{bjfuthesis}{#1}{}%
@@ -183,8 +183,13 @@
 
 
 %论文中出现的所有数字和字母如无特殊要求都用Times New Roman体。
-%设置正文非汉字的字体为Times New Roman
-\setmainfont{Times New Roman}
+% 设置正文非汉字字体。若系统未安装 Times New Roman，则回退到 TeX Gyre
+% Termes 以保证模板在最小 TeX 环境中也能编译。
+\IfFontExistsTF{Times New Roman}{%
+	\setmainfont{Times New Roman}%
+}{%
+	\setmainfont{TeX Gyre Termes}%
+}
 % \setCJKmainfont[AutoFakeBold]{STSong}
 % \setCJKfallbackfamilyfont{\CJKrmdefault}[AutoFakeBold]{SimSun}
 
@@ -242,6 +247,7 @@
 
 
 %定义页眉和页脚
+\providecommand{\bjfuheadertext}{北京林业大学本科毕业论文}
 \pagestyle{fancy}
 \renewcommand\headrulewidth{0.75bp}%
 \fancypagestyle{plain}{%
@@ -250,9 +256,9 @@
 	\fancyhead[C]{%
 		\xiaowu
 		\songti
-		北京林业大学本科毕业论文
+		\bjfuheadertext
 	}
-	\fancyfoot[C]{\wuhao\thepage}%
+	\fancyfoot[C]{\wuhao\rmfamily\thepage}%
 	\headheight  0.5cm
 	\headsep  1.1cm
 }
@@ -263,9 +269,9 @@
 \bjfu@name@def{abstract@zh}{摘要}
 \bjfu@name@def{abstract@en}{Abstract}
 \bjfu@name@def{keywords@zh}{关键词：}
-\bjfu@name@def{keywords@en}{Keywords:~}
+\bjfu@name@def{keywords@en}{Keywords:}
 \bjfu@name@def{appendix}{附录}
-\bjfu@name@def{contents}{目\hspace{\ccwd}录}
+\bjfu@name@def{contents}{目录}
 %      listfigure        = {插图索引},
 %      listtable         = {表格索引},
 %      listalgorithm     = {算法索引},
@@ -362,6 +368,7 @@
 		\bjfu@name@abstract@zh
 	\end{center}
 	\xiaosi \kaishu
+	\parindent=2em\relax
 	\par
 }{
 	\par
@@ -378,16 +385,16 @@
 		\centering\sanhao\bfseries
 		\bjfu@name@abstract@en
 	\end{center}
-	\xiaosi
-	\ctexset{autoindent=0.8cm}%
+	\xiaosi\rmfamily
+	\parindent=2em\relax
 	\par
 
 }{
 	\par
 	\null\par
 	\noindent
-	\xiaosi
-	\textbf{\bjfu@name@keywords@en}%
+	\xiaosi\rmfamily
+	\textbf{\bjfu@name@keywords@en}~%
 	\bjfu@clist@use{\bjfu@keywords@en}{,~}%
 	\clearpage
 }
@@ -422,11 +429,11 @@
 	{\contentspush{\thecontentslabel\quad}}{}
 	{\rmfamily\bjfu@leaders\thecontentspage}%
 	\titlecontents{section}
-	[1em]{\wuhao \songti}
+	[1\ccwd]{\wuhao \songti}
 	{\contentspush{\thecontentslabel\quad}}{}
 	{\bjfu@leaders\thecontentspage}%
 	\titlecontents{subsection}
-	[2em]{\wuhao \songti}
+	[2\ccwd]{\wuhao \songti}
 	{\contentspush{\thecontentslabel\quad}}{}
 	{\bjfu@leaders\thecontentspage}%
 }
@@ -459,6 +466,9 @@
 	\bjfusetup{
 		toc-depth =0,
 	}%
+	\renewcommand{\thefigure}{\Alph{chapter}\arabic{figure}}%
+	\renewcommand{\thetable}{\Alph{chapter}\arabic{table}}%
+	\renewcommand{\theequation}{\Alph{chapter}\arabic{equation}}%
 }
 % 致谢环境
 \newenvironment{acknowledgements}{%
